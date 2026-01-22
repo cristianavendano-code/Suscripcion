@@ -1,0 +1,229 @@
+/* --- VARIABLES GLOBALES --- */
+:root {
+    --dark-green: #0d3b3b;
+    --teal-primary: #1a7a7a;
+    --teal-light: #26a6a6;
+    --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #1a7a7a);
+    --font-primary: 'Inter', sans-serif;
+}
+
+/* --- ESTILOS GENERALES --- */
+body {
+    font-family: var(--font-primary);
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- UTILIDADES DE COLOR --- */
+.bg-dark-green { background-color: var(--dark-green) !important; }
+.text-teal { color: var(--teal-primary) !important; }
+
+/* --- BOTONES PERSONALIZADOS --- */
+.btn-teal-custom {
+    background-color: var(--teal-primary);
+    color: white;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-teal-custom:hover {
+    background-color: var(--dark-green);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* --- ANIMACIONES (Flotación de nubes) --- */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- FONDOS Y DECORACIÓN (Suscripción/Login) --- */
+.bg-cloud-security {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+    padding: 40px 20px;
+}
+
+.cloud-decoration {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.1);
+    animation: float 6s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- TARJETAS (Login, Suscripción, Password) --- */
+.card-security, .card-login {
+    position: relative;
+    z-index: 10;
+    border-radius: 24px;
+    border: none;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    width: 100%;
+}
+
+.card-security { max-width: 500px; }
+.card-login { max-width: 450px; }
+
+/* --- HEADER Y NAVBAR --- */
+.unit-header {
+    background: var(--bg-gradient);
+    color: white;
+    position: relative;
+}
+
+.navbar-brand { letter-spacing: -1px; }
+
+/* --- ELEMENTOS DE FORMULARIO (Inputs y Radios) --- */
+.form-check-input:checked {
+    background-color: var(--teal-primary);
+    border-color: var(--teal-primary);
+}
+
+.option-group {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.option-group:hover {
+    background-color: #fff;
+    border-color: var(--teal-primary);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Estilos para inputs con iconos integrados (Login) */
+.input-group-text-custom {
+    background-color: #f8f9fa;
+    border-right: 0;
+    border-radius: 12px 0 0 12px;
+}
+
+.form-control-custom {
+    background-color: #f8f9fa;
+    border-left: 0;
+    border-radius: 0 12px 12px 0;
+}
+
+/* --- TOASTS --- */
+.toast-container { z-index: 9999; }
+
+
+/* =========================================
+   ESTILOS DE LA PORTADA (LANDING PAGE)
+   ========================================= */
+
+/* --- Animaciones Avanzadas --- */
+@keyframes drift {
+    0% { transform: translate(0, 0); opacity: 0.2; }
+    50% { transform: translate(30px, -10px); opacity: 0.4; }
+    100% { transform: translate(0, 0); opacity: 0.2; }
+}
+
+@keyframes fadeInUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Sobrescribimos la animación float básica para que sea más dinámica en la portada */
+.hero-cloud .animate-float {
+    animation: float-hero 6s ease-in-out infinite;
+}
+
+@keyframes float-hero {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(2deg); }
+}
+
+/* --- Sección Hero --- */
+.hero-cloud {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #1a7a7a);
+    display: flex;
+    align-items: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.text-gradient {
+    background: linear-gradient(to right, #00b4ff, #00ffcc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cloud-icon-lg {
+    font-size: 15rem;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+    color: #fff;
+}
+
+.animate-reveal {
+    animation: fadeInUp 1s cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+}
+
+.cloud-bg {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.15);
+    animation: drift 10s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.badge-custom {
+    display: inline-block;
+    padding: 5px 15px;
+    background: rgba(0, 180, 255, 0.2);
+    border: 1px solid rgba(0, 180, 255, 0.3);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Tarjetas de Características (Features) --- */
+.card-feature {
+    animation: fadeInUp 0.8s ease backwards;
+}
+
+.icon-box {
+    width: 80px;
+    height: 80px;
+    background: #f0faff;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.col-md-4:hover .icon-box {
+    transform: scale(1.1) rotate(5deg);
+    background: #e0f4ff;
+}
+
+/* --- Botón Principal Específico --- */
+.btn-cloud-main {
+    background: #00b4ff;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-cloud-main:hover {
+    background: #009ad8;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,180,255,0.4);
+}
